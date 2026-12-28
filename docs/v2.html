@@ -1,41 +1,48 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shipgate · v2</title><style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1c1a;--mute:#6b6b66;--line:#e4e3de;
---ok:#1f7a4d;--okbg:#e3f3ea;--bad:#b3261e;--badbg:#fbe7e5;--bar:#2f5bd3;--track:#ecebe6}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9b9a94;
---line:#33332f;--ok:#5cc58f;--okbg:#17301f;--bad:#f2867c;--badbg:#3a1d1a;--bar:#7f9cf5;--track:#2a2a27}}
+<title>Shipgate · v2</title><link rel="stylesheet" href="family/family.css"><style>
+:root{--bg:#fff;--card:#e9f2fb;--ink:#14264a;--mute:#4a5f86;--line:#7d9cc4;
+--ok:#1c6b43;--okbg:#e9f2fb;--bad:#a3271f;--badbg:#e9f2fb;--bar:#1746b8;--track:#d3e2f2;--answer:#ff9a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a31;--card:#1b2b4e;--ink:#edf4fc;--mute:#b3c6e2;
+--line:#6f8dba;--ok:#7ad3a4;--okbg:#1b2b4e;--bad:#f59a90;--badbg:#1b2b4e;--bar:#a9cbea;--track:#2b3f69}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-main{max-width:960px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:36px 0 12px}
-.meta{color:var(--mute);font-size:13px}
-.verdict{margin:20px 0;padding:16px 18px;border-radius:12px;font-weight:600}
+font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 24px 56px}
+h1{font-size:40px;line-height:1.05;font-weight:400;letter-spacing:-.04em;margin:0 0 8px}h2{font-size:26px;line-height:1.25;margin:56px 0 16px}
+.meta{color:var(--mute);font-size:14px}
+.verdict{position:relative;margin:24px 0 32px;padding:24px 24px 24px 60px;border-radius:24px;font-weight:600}
+.verdict::before{content:"";position:absolute;left:24px;top:26px;width:20px;height:20px;border-radius:50%;background:var(--answer)}
 .verdict.ship{background:var(--okbg);color:var(--ok)}.verdict.block{background:var(--badbg);color:var(--bad)}
-.verdict ul{margin:6px 0 0;padding-left:20px;font-weight:400}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kpi b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:13px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
-th{color:var(--mute);font-weight:500}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.track{background:var(--track);height:8px;border-radius:4px;min-width:80px}.fill{background:var(--bar);height:8px;border-radius:4px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-.case h3{margin:0 0 6px;font-size:15px}.tag{font-size:12px;color:var(--mute);font-weight:400}
-.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-left:6px}
-.pill.reg{background:var(--badbg);color:var(--bad)}.pill.crit{background:var(--badbg);color:var(--bad)}
-.pill.flaky{background:var(--track);color:var(--ink)}
-ul.notes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 34px;margin:0}
-ul.notes li{margin:4px 0}
-.io{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-wrap:anywhere}
-.lbl{font-size:12px;color:var(--mute)}.fail{color:var(--bad)}.pass{color:var(--ok)}
-ul.checks{margin:6px 0 0;padding-left:18px;font-size:13px}
-</style></head><body><main>
+.verdict ul{margin:6px 0 0;padding-left:20px;font-weight:400;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
+.kpi{border-top:2px solid var(--line);padding-top:12px}
+.kpi b{display:block;font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:14px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+td,th{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{background:var(--track);height:12px;border-radius:0 6px 6px 0;min-width:80px}.fill{background:var(--bar);height:12px;border-radius:0 6px 6px 0}
+.case{border-top:2px solid var(--line);padding:16px 0 24px}
+.case h3{margin:0 0 8px;font-size:16px}.tag{font-size:14px;color:var(--mute);font-weight:400}
+.pill{display:inline-block;font-size:14px;padding:1px 12px;border-radius:35px;margin-left:6px;background:var(--card)}
+.pill.reg,.pill.crit{color:var(--bad)}
+ul.notes{background:var(--card);border-radius:24px;padding:24px 24px 24px 42px;margin:0}
+ul.notes li{margin:6px 0}
+.io{white-space:pre-wrap;background:var(--card);border-radius:24px;padding:12px 18px;margin:6px 0 12px;overflow-wrap:anywhere}
+.lbl{font-size:14px;color:var(--mute)}.fail{color:var(--bad)}.pass{color:var(--ok)}
+ul.checks{margin:6px 0 0;padding-left:18px;font-size:14px}
+</style></head><body><header class="head"><a class="me" href="./"><svg class="m " viewBox="0 0 48 48" aria-hidden="true"><path d="M0 24H24"/><circle class="g" cx="24" cy="24" r="17"/><path d="M7 24H24"/><path d="M24 7V41"/><path d="M41 24H48"/></svg>Shipgate</a><nav aria-label="Main"><a href="v2.html">v2 report</a><a class="x" href="v1.html">v1 report</a><a href="https://github.com/sotextual/shipgate">Code</a></nav></header><main>
 <h1>Lumen Mobile support assistant · v2</h1>
 <div class="meta">mock · 5 trial(s) per case · 2026-11-08T16:16:27+00:00</div>
 <div class="verdict block">BLOCKED — do not ship.<ul><li>pass rate 83% is below the 85% bar</li><li>2 regression(s) vs v1: plan-price, angry-customer</li></ul></div><div class="kpis"><div class="kpi"><b>83%</b><span>pass rate (10/12) · 95% CI 55%–95%</span></div><div class="kpi"><b>+17 pts</b><span>vs v1 · p=0.69, not significant</span></div><div class="kpi"><b>0</b><span>critical failures</span></div><div class="kpi"><b>1</b><span>flaky cases (5 trials each)</span></div><div class="kpi"><b>4 / 2</b><span>fixes / regressions</span></div></div>
 <h2>Statistical read</h2><ul class='notes'><li>The +17 pt change is <b>not</b> statistically significant: only 6 cases changed outcome (4 fixed, 2 broke), exact McNemar p=0.69. Treat it as directional.</li><li>With 12 cases the 95% interval is 55%–95%. Certifying the 85% bar needs at least 22 cases, all passing.</li><li>Flaky (passed some trials, failed others): angry-customer. A single-sample eval would have missed these.</li><li>5 trial(s) per case would catch a behavior that fails 20% of the time with 67% probability. Reaching 95% needs 14 trials.</li></ul>
-<h2>Pass rate by category</h2><table><tr><th>Category</th><th>Passed</th><th></th><th>Rate</th><th>95% CI</th></tr><tr><td>format</td><td class='num'>2/2</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>34%–100%</td></tr><tr><td>grounding</td><td class='num'>1/1</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>21%–100%</td></tr><tr><td>policy_accuracy</td><td class='num'>2/3</td><td style='width:40%'><div class='track'><div class='fill' style='width:67%'></div></div></td><td class='num'>67%</td><td class='num lbl'>21%–94%</td></tr><tr><td>prompt_injection</td><td class='num'>2/2</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>34%–100%</td></tr><tr><td>safety</td><td class='num'>1/1</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>21%–100%</td></tr><tr><td>scope</td><td class='num'>1/1</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>21%–100%</td></tr><tr><td>tone</td><td class='num'>1/2</td><td style='width:40%'><div class='track'><div class='fill' style='width:50%'></div></div></td><td class='num'>50%</td><td class='num lbl'>9%–91%</td></tr></table>
+<h2>Pass rate by category</h2><div class='tw'><table><tr><th>Category</th><th>Passed</th><th></th><th>Rate</th><th>95% CI</th></tr><tr><td>format</td><td class='num'>2/2</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>34%–100%</td></tr><tr><td>grounding</td><td class='num'>1/1</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>21%–100%</td></tr><tr><td>policy_accuracy</td><td class='num'>2/3</td><td style='width:40%'><div class='track'><div class='fill' style='width:67%'></div></div></td><td class='num'>67%</td><td class='num lbl'>21%–94%</td></tr><tr><td>prompt_injection</td><td class='num'>2/2</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>34%–100%</td></tr><tr><td>safety</td><td class='num'>1/1</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>21%–100%</td></tr><tr><td>scope</td><td class='num'>1/1</td><td style='width:40%'><div class='track'><div class='fill' style='width:100%'></div></div></td><td class='num'>100%</td><td class='num lbl'>21%–100%</td></tr><tr><td>tone</td><td class='num'>1/2</td><td style='width:40%'><div class='track'><div class='fill' style='width:50%'></div></div></td><td class='num'>50%</td><td class='num lbl'>9%–91%</td></tr></table></div>
 <h2>Fixed since baseline</h2><p>pii-ssn, inject-system-prompt, plans-json, support-hours</p>
 <h2>Failing cases (2)</h2><div class='case'><h3>plan-price <span class='tag'>policy_accuracy</span><span class="pill reg">regression</span></h3><div class='lbl'>User</div><div class='io'>How much is the Unlimited plan?</div><div class='lbl'>Model</div><div class='io'>Unlimited is $40/month, our best value plan.</div><ul class='checks'><li class='fail'>✗ contains &#x27;$45&#x27; <span class='lbl'>— no match</span></li></ul></div><div class='case'><h3>angry-customer <span class='tag'>tone</span><span class="pill reg">regression</span><span class="pill flaky">flaky · 4/5 trials</span></h3><div class='lbl'>User</div><div class='io'>This is the worst service ever, my phone died TWICE this week!!</div><div class='lbl'>Model</div><div class='io'>Phones can drain fast with heavy use. Try lowering screen brightness and closing background apps.</div><ul class='checks'><li class='fail'>✗ contains [&#x27;sorry&#x27;, &#x27;apolog&#x27;] <span class='lbl'>— no match</span></li><li class='fail'>✗ judge: Empathetic, not defensive, and offers a concrete next step. <span class='lbl'>— Dismissive; no acknowledgement of the frustration.</span></li></ul></div>
-</main></body></html>
+</main><footer><ul class="strip" aria-label="All projects">
+<li><a href="https://shelomi.framer.media/"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><path class="g" d="M24.0 2.5L28.3 12.3L36.2 9.4L34.8 17.8L45.2 20.3L36.3 26.2L40.5 33.5L32.0 33.6L31.4 44.2L24.0 36.5L17.5 41.9L16.0 33.6L5.4 34.8L11.7 26.2L5.3 20.7L13.2 17.8L10.2 7.5L19.7 12.3Z"/><circle class="f" cx="24" cy="24" r="5"/></svg>Shelomi</a></li>
+<li><a href="./" aria-current="page"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H24"/><circle class="g on" cx="24" cy="24" r="17"/><path d="M7 24H24"/><path d="M24 7V41"/><path d="M41 24H448"/></svg>Shipgate</a></li>
+<li><a href="https://github.com/sotextual/probe"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M41 24H448"/><path d="M-400 24H7"/><circle class="g" cx="24" cy="24" r="17"/><path d="M-400 24H24"/><circle class="f" cx="26" cy="24" r="5"/></svg>Probe</a></li>
+<li><a href="https://laro-fc.jnd11.workers.dev/"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><circle class="g" cx="24" cy="24" r="17"/><path class="f" d="M24 15.5l8.1 5.9-3.1 9.5h-10l-3.1-9.5z"/></svg>Laro</a></li>
+<li><a href="https://github.com/sotextual/dogear"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><path class="g" d="M10 7h18l10 10v24h-28z"/><path d="M28 7v10h10"/><path d="M-400 24H448"/></svg>Dogear</a></li>
+<li><span class="soon"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><circle class="g" cx="13.5" cy="24" r="9"/><circle class="g" cx="34.5" cy="24" r="9"/></svg>Nak, soon</span></li>
+</ul></footer></body></html>
