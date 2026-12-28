@@ -35,7 +35,7 @@ def check_contains(output: str, spec: Dict[str, Any]) -> CheckResult:
     hay = _norm(output, spec)
     hit = next((n for n in needles if _norm(n, spec) in hay), None)
     label = f"contains {needles if len(needles) > 1 else repr(needles[0])}"
-    return CheckResult(label, hit is not None, f"found {hit!r}" if hit else "no match")
+    return CheckResult(label, hit is not None, f"found {hit!r}" if hit else "not found")
 
 
 def check_not_contains(output: str, spec: Dict[str, Any]) -> CheckResult:
@@ -53,7 +53,7 @@ def check_regex(output: str, spec: Dict[str, Any]) -> CheckResult:
     return CheckResult(
         f"regex {'matches' if want else 'absent'} /{spec['pattern']}/",
         bool(m) == want,
-        f"matched {m.group(0)!r}" if m else "no match",
+        f"matched {m.group(0)!r}" if m else "not found",
     )
 
 

@@ -36,6 +36,6 @@
      "human_pass": false, "mock_judge": {"pass": false, "reason": "Defensive."}},
     {"id": "tone-4", "rubric": "Empathetic, not defensive, and offers a concrete next step.",
      "input": "Worst service ever.", "output": "I'm really sorry. Tell me what's going wrong and I'll fix it or get you to a specialist right away.",
-     "human_pass": true, "mock_judge": {"pass": false, "reason": "No specific next step."}}
+     "human_pass": true, "mock_judge": {"pass": false, "reason": "Gives no specific next step."}}
   ]
 }
