@@ -1,0 +1,12 @@
+/* The layout only this page has. The shared look is in family.css. */
+:root{--iw:max(100vw,1216px);--gx:calc(50vw + .0804*var(--iw));--gw:calc(.0387*var(--iw))}
+.gate{height:760px}.gate h1{position:absolute;left:56px;top:56px;font-size:clamp(64px,7.6vw,112px);line-height:.94;max-width:calc(var(--gx) - 120px)}
+.gate .side{position:absolute;display:grid;gap:4px}.side b{font-size:40px;line-height:1.05;font-weight:400;letter-spacing:-.03em}
+.gate .l{left:56px;bottom:48px}.gate .r{left:calc(var(--gx) + var(--gw) + 28px);right:56px;top:64px;gap:16px;justify-items:start}.gate .r b{font-size:64px}
+.halves{position:relative;display:grid;grid-template-columns:calc(var(--gx) - 24px) 1fr;column-gap:calc(var(--gw) + 48px);padding-bottom:0}
+.halves::before{content:"";position:absolute;left:calc(var(--gx) - var(--gw)/2);width:var(--gw);top:0;bottom:0;background:linear-gradient(90deg,#c4b9cd 0 1.5px,#dbd8d6 5px,#d6d3d1);box-shadow:18px 0 30px -14px #0a153060}
+.halves>*{padding:22px 0;border-bottom:1px solid var(--line)}.halves>:nth-child(odd){padding-left:56px;color:var(--soft)}.halves>:nth-child(even){padding-right:56px}
+.halves b{display:block;font-size:26px;line-height:1.25;font-weight:600;color:var(--ink)}
+.after{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;padding-top:64px;padding-bottom:56px;align-items:start}.after .hand,.after .full{grid-column:1/-1}.after>div{display:grid;gap:12px;min-width:0}
+@media(max-width:760px){:root{--iw:1040px;--gx:52vw;--gw:40px}.gate{height:650px}.gate>img{width:1040px;max-width:none;left:calc(52vw - 603px)}.gate h1{left:24px;top:28px;font-size:42px;max-width:calc(52vw - 38px)}.gate .l{left:24px;bottom:28px;max-width:44vw}.side b,.gate .r b{font-size:30px}.gate .r{left:calc(52vw + 32px);right:12px;top:30px;gap:10px;font-size:14px;line-height:1.4}.gate .r p,.gate .r .q{display:none}.gate .r .btn{padding:10px 16px;font-size:14px;line-height:1.3}
+.halves{column-gap:64px;grid-template-columns:calc(52vw - 32px) 1fr}.halves>*{font-size:14px;line-height:1.45}.halves>:nth-child(odd){padding-left:24px}.halves>:nth-child(even){padding-right:14px}.halves b{font-size:20px}.after{grid-template-columns:minmax(0,1fr)}}
