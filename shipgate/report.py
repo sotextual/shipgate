@@ -162,11 +162,11 @@ def render(
         verdict = '<div class="verdict ship">SHIP — all release gates passed.</div>'
     else:
         items = "".join(f"<li>{escape(x)}</li>" for x in reasons)
-        verdict = f'<div class="verdict block">BLOCKED — do not ship.<ul>{items}</ul></div>'
+        verdict = f'<div class="verdict block">BLOCKED: do not ship.<ul>{items}</ul></div>'
     fixes = ""
     if diff and diff["fixes"]:
         fixes = "<h2>Fixed since baseline</h2><p>" + ", ".join(escape(f) for f in diff["fixes"]) + "</p>"
-    failures = "".join(_case(r, regressions) for r in failed) or "<p>No failing cases.</p>"
+    failures = "".join(_case(r, regressions) for r in failed) or "<p>Every case passed.</p>"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shipgate · {escape(run['label'])}</title><style>{CSS}</style></head><body><main>

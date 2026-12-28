@@ -22,7 +22,7 @@ Shipgate measures all three and turns them into a SHIP / BLOCKED decision with a
 | Reading many versions | `shipgate history` shows pass rates with intervals across versions, Holm-adjusted p-values, and every case that has failed. |
 | Cost and reproducibility | A content-addressed response cache, so unchanged runs are free and give identical results. Calls run in parallel with retries and backoff. |
 
-No dependencies besides the Anthropic SDK (only needed for live runs). The statistics in [`shipgate/stats.py`](shipgate/stats.py) use only the Python standard library and are tested against closed-form results and randomized property checks.
+The Anthropic SDK is the only dependency, and only live runs need it. The statistics in [`shipgate/stats.py`](shipgate/stats.py) use only the Python standard library and are tested against closed-form results and randomized property checks.
 
 ## Demo (offline, no API key)
 

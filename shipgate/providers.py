@@ -28,7 +28,7 @@ def describe_judge(model: str) -> Dict[str, str]:
 
 
 class MockProvider:
-    """Replays recorded outputs and judge verdicts keyed by case id. No network, no cost.
+    """Replays recorded outputs and judge verdicts keyed by case id. It runs offline and costs nothing.
 
     An entry is either {"output": ..., "judge": {...}} or {"samples": [entry, entry, ...]}.
     Samples are cycled by trial index, which lets the demo model a non-deterministic system.

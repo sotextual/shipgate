@@ -206,7 +206,7 @@ def _mark(outcome: Optional[bool]) -> str:
 def cmd_history(args: argparse.Namespace) -> int:
     runs = history.load_runs(args.paths)
     if not runs:
-        print("No Shipgate runs found.", file=sys.stderr)
+        print("Couldn't find any Shipgate runs.", file=sys.stderr)
         return 2
     h, skipped = history.build(runs)
     print(f"\n{h['suite']} · {len(h['rows'])} run(s), oldest first")
