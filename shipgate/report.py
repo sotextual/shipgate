@@ -5,35 +5,35 @@ from html import escape
 from typing import Any, Dict, List, Optional
 
 CSS = """
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1c1a;--mute:#6b6b66;--line:#e4e3de;
---ok:#1f7a4d;--okbg:#e3f3ea;--bad:#b3261e;--badbg:#fbe7e5;--bar:#2f5bd3;--track:#ecebe6}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9b9a94;
---line:#33332f;--ok:#5cc58f;--okbg:#17301f;--bad:#f2867c;--badbg:#3a1d1a;--bar:#7f9cf5;--track:#2a2a27}}
+:root{--bg:#fff;--card:#e9f2fb;--ink:#14264a;--mute:#4a5f86;--line:#7d9cc4;
+--ok:#1c6b43;--okbg:#e9f2fb;--bad:#a3271f;--badbg:#e9f2fb;--bar:#1746b8;--track:#d3e2f2;--answer:#ff9a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a31;--card:#1b2b4e;--ink:#edf4fc;--mute:#b3c6e2;
+--line:#6f8dba;--ok:#7ad3a4;--okbg:#1b2b4e;--bad:#f59a90;--badbg:#1b2b4e;--bar:#a9cbea;--track:#2b3f69}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-main{max-width:960px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:36px 0 12px}
-.meta{color:var(--mute);font-size:13px}
-.verdict{margin:20px 0;padding:16px 18px;border-radius:12px;font-weight:600}
+font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 24px 56px}
+h1{font-size:40px;line-height:1.05;font-weight:400;letter-spacing:-.04em;margin:0 0 8px}h2{font-size:26px;line-height:1.25;margin:56px 0 16px}
+.meta{color:var(--mute);font-size:14px}
+.verdict{position:relative;margin:24px 0 32px;padding:24px 24px 24px 60px;border-radius:24px;font-weight:600}
+.verdict::before{content:"";position:absolute;left:24px;top:26px;width:20px;height:20px;border-radius:50%;background:var(--answer)}
 .verdict.ship{background:var(--okbg);color:var(--ok)}.verdict.block{background:var(--badbg);color:var(--bad)}
-.verdict ul{margin:6px 0 0;padding-left:20px;font-weight:400}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kpi b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:13px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
-th{color:var(--mute);font-weight:500}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.track{background:var(--track);height:8px;border-radius:4px;min-width:80px}.fill{background:var(--bar);height:8px;border-radius:4px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-.case h3{margin:0 0 6px;font-size:15px}.tag{font-size:12px;color:var(--mute);font-weight:400}
-.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-left:6px}
-.pill.reg{background:var(--badbg);color:var(--bad)}.pill.crit{background:var(--badbg);color:var(--bad)}
-.pill.flaky{background:var(--track);color:var(--ink)}
-ul.notes{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 34px;margin:0}
-ul.notes li{margin:4px 0}
-.io{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-wrap:anywhere}
-.lbl{font-size:12px;color:var(--mute)}.fail{color:var(--bad)}.pass{color:var(--ok)}
-ul.checks{margin:6px 0 0;padding-left:18px;font-size:13px}
+.verdict ul{margin:6px 0 0;padding-left:20px;font-weight:400;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
+.kpi{border-top:2px solid var(--line);padding-top:12px}
+.kpi b{display:block;font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:14px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+td,th{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{background:var(--track);height:12px;border-radius:0 6px 6px 0;min-width:80px}.fill{background:var(--bar);height:12px;border-radius:0 6px 6px 0}
+.case{border-top:2px solid var(--line);padding:16px 0 24px}
+.case h3{margin:0 0 8px;font-size:16px}.tag{font-size:14px;color:var(--mute);font-weight:400}
+.pill{display:inline-block;font-size:14px;padding:1px 12px;border-radius:35px;margin-left:6px;background:var(--card)}
+.pill.reg,.pill.crit{color:var(--bad)}
+ul.notes{background:var(--card);border-radius:24px;padding:24px 24px 24px 42px;margin:0}
+ul.notes li{margin:6px 0}
+.io{white-space:pre-wrap;background:var(--card);border-radius:24px;padding:12px 18px;margin:6px 0 12px;overflow-wrap:anywhere}
+.lbl{font-size:14px;color:var(--mute)}.fail{color:var(--bad)}.pass{color:var(--ok)}
+ul.checks{margin:6px 0 0;padding-left:18px;font-size:14px}
 """
 
 
@@ -124,9 +124,9 @@ def _tag_table(run: Dict[str, Any]) -> str:
             f"<td style='width:40%'><div class='track'><div class='fill' style='width:{rate * 100:.0f}%'></div></div></td>"
             f"<td class='num'>{_pct(rate)}</td><td class='num lbl'>{ci}</td></tr>"
         )
-    return ("<table><tr><th>Category</th><th>Passed</th><th></th><th>Rate</th>"
+    return ("<div class='tw'><table><tr><th>Category</th><th>Passed</th><th></th><th>Rate</th>"
             f"<th>{run.get('confidence', 0.95):.0%} CI</th></tr>"
-            + "".join(rows) + "</table>")
+            + "".join(rows) + "</table></div>")
 
 
 def _case(r: Dict[str, Any], regressions: List[str]) -> str:
