@@ -4,33 +4,28 @@
 <title>Shipgate: should this AI feature ship?</title>
 <meta name="description" content="A statistically honest release gate for LLM features.">
 <link rel="stylesheet" href="family/family.css">
+<link rel="stylesheet" href="family/page.css">
 </head><body>
 <header class="head"><a class="me" href="./"><svg class="m " viewBox="0 0 48 48" aria-hidden="true"><path d="M0 24H24"/><circle class="g" cx="24" cy="24" r="17"/><path d="M7 24H24"/><path d="M24 7V41"/><path d="M41 24H48"/></svg>Shipgate</a><nav aria-label="Main"><a href="v2.html">v2 report</a><a class="x" href="v1.html">v1 report</a><a href="https://github.com/sotextual/shipgate">Code</a></nav></header>
-<div class="stage"><img src="family/photo.webp" width="2400" height="840" alt="A white cord with an amber glass bead stopped against a tall white gate, on a cobalt blue set"></div>
-<main>
-<section class="say pad"><h1>Should this AI feature ship?</h1>
-<div class="do"><p class="lead">Teams often decide a prompt change is “better” from one run of a few dozen examples. Shipgate measures the three things that make that unreliable: randomness in the model, too few test cases, and mistakes by the AI grader. Then it says SHIP or BLOCKED.</p>
-<div class="row"><a class="btn" href="v2.html">Open the v2 report</a><a class="btn q" href="https://github.com/sotextual/shipgate">Read the code</a></div></div></section>
-<section class="sec pad">
-<div class="ans"><h2>v2 is BLOCKED</h2><p>A single-run eval scores it at 92% and ships it. Run five times per case, it is dismissive to an angry customer once and quotes a wrong price.</p></div>
-<div class="stats">
-<p class="stat"><b>+17 points, p = 0.69</b>v2 looks better than v1, but the gain may be luck. The paired test is not significant.</p>
-<p class="stat"><b>1 in 5</b>tries, the reply to an angry customer is dismissive. One try per case would likely miss it.</p>
-<p class="stat"><b>$40, not $45</b>v2 makes up the price of a plan.</p>
-<p class="stat"><b>12 cases</b>is too few. The pass rate could be anywhere from 55% to 95%. An 85% bar takes at least 22.</p>
-</div>
-<div style="display:grid;gap:8px"><h2>Can you trust the grader?</h2><p class="lead">Not yet. The AI grader catches only 67% of bad replies (κ = 0.50), so Shipgate marks it NOT TRUSTED instead of hiding it.</p></div>
-<div style="display:grid;gap:12px"><h2>Install</h2><code class="cmd" tabindex="0">pip install git+https://github.com/sotextual/shipgate@v0.5.0</code><p class="small soft">Python, 62 tests. The first report in the demo, <a href="v1.html">v1</a>, is the baseline and is blocked too, on critical failures.</p></div>
+<main><section class="set gate w"><img src="family/shipw.webp" alt="A white cord with an amber glass bead, stopped by a white gate as tall as the page">
+<h1>Should this AI feature ship?</h1>
+<div class="side l"><span>Ask once</span><b>92%. Ship it.</b></div>
+<div class="side r"><span>Ask five times</span><b>Blocked.</b><p>Shipgate runs every test case more than once and checks its own AI grader before it says yes.</p><a class="btn" href="v2.html">Open the v2 report</a><a class="btn q" href="https://github.com/sotextual/shipgate">Read the code</a></div></section>
+<section class="halves" aria-label="What one run shows and what five runs show">
+<div><b>v2 beats v1 by 17 points</b>so it looks better.</div><div><b>p = 0.69</b>The gain may be luck. The paired test is not significant.</div>
+<div><b>The angry customer gets a fine reply</b>most of the time.</div><div><b>1 in 5 tries is dismissive</b>One try per case would likely miss it.</div>
+<div><b>The price sounds right</b>until you check it.</div><div><b>$40, not $45</b>v2 makes up the price of a plan.</div>
+<div><b>12 test cases feel like plenty</b>for a small feature.</div><div><b>55% to 95%</b>is where the real pass rate could be. An 85% bar takes at least 22 cases.</div></section>
+<section class="after pad"><div><h2>Can you trust the grader?</h2><p class="lead">Not yet. The AI grader catches only 67% of bad replies (κ = 0.50), so Shipgate marks it NOT TRUSTED instead of hiding it.</p></div>
+<div><h2>Install</h2><code class="cmd" tabindex="0">pip install git+https://github.com/sotextual/shipgate@v0.5.0</code><p class="small soft">Python, 62 tests. <a href="v1.html">v1</a> is the baseline and is blocked too, on critical failures.</p></div>
 <div class="hand"><div class="pair"><svg class="m " viewBox="0 0 48 48" aria-hidden="true"><path d="M41 24H48"/><path d="M0 24H7"/><circle class="g" cx="24" cy="24" r="17"/><path d="M0 24H24"/><circle class="f" cx="26" cy="24" r="5"/></svg><svg class="m " viewBox="0 0 48 48" aria-hidden="true"><path d="M0 24H24"/><circle class="g" cx="24" cy="24" r="17"/><path d="M7 24H24"/><path d="M24 7V41"/><path d="M41 24H48"/></svg></div><div><h3>Probe finds it, Shipgate keeps it fixed</h3><p>Every bug <a href="https://github.com/sotextual/probe">Probe</a> finds in a chatbot is saved as a Shipgate test case, so the next version is checked for it.</p></div></div>
-<p class="small soft">The demo is a fictional phone-carrier support bot and uses recorded example outputs, not live model calls. The picture at the top is a 3D render.</p>
-</section>
-</main>
+<p class="small soft full">The demo is a fictional phone-carrier support bot and uses recorded example outputs, not live model calls. The picture is a 3D render.</p></section></main>
 <footer><ul class="strip" aria-label="All projects">
 <li><a href="https://shelomi.framer.media/"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><path class="g" d="M24.0 2.5L28.3 12.3L36.2 9.4L34.8 17.8L45.2 20.3L36.3 26.2L40.5 33.5L32.0 33.6L31.4 44.2L24.0 36.5L17.5 41.9L16.0 33.6L5.4 34.8L11.7 26.2L5.3 20.7L13.2 17.8L10.2 7.5L19.7 12.3Z"/><circle class="f" cx="24" cy="24" r="5"/></svg>Shelomi</a></li>
 <li><a href="./" aria-current="page"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H24"/><circle class="g on" cx="24" cy="24" r="17"/><path d="M7 24H24"/><path d="M24 7V41"/><path d="M41 24H448"/></svg>Shipgate</a></li>
 <li><a href="https://github.com/sotextual/probe"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M41 24H448"/><path d="M-400 24H7"/><circle class="g" cx="24" cy="24" r="17"/><path d="M-400 24H24"/><circle class="f" cx="26" cy="24" r="5"/></svg>Probe</a></li>
 <li><a href="https://laro-fc.jnd11.workers.dev/"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><circle class="g" cx="24" cy="24" r="17"/><path class="f" d="M24 15.5l8.1 5.9-3.1 9.5h-10l-3.1-9.5z"/></svg>Laro</a></li>
-<li><a href="https://dogear-liard.vercel.app/"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><path class="g" d="M10 7h18l10 10v24h-28z"/><path d="M28 7v10h10"/><path d="M-400 24H448"/></svg>Dogear</a></li>
+<li><a href="https://github.com/sotextual/dogear"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><path class="g" d="M10 7h18l10 10v24h-28z"/><path d="M28 7v10h10"/><path d="M-400 24H448"/></svg>Dogear</a></li>
 <li><span class="soon"><svg class="m " viewBox="0 0 48 48" aria-hidden="true" style=overflow:hidden><path d="M-400 24H448"/><circle class="g" cx="13.5" cy="24" r="9"/><circle class="g" cx="34.5" cy="24" r="9"/></svg>Nak, soon</span></li>
 </ul></footer>
 </body></html>
