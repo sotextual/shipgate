@@ -27,6 +27,8 @@ jobs:
                --trials 5 --baseline runs/v1.json; then
             echo "expected the gate to block v2"; exit 1
           fi
+      - name: False alarms on real agent runs
+        run: python examples/tau_retail/self_check.py
       - uses: actions/upload-artifact@v4
         with:
           name: shipgate-reports-py${{ matrix.python }}

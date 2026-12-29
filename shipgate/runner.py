@@ -13,6 +13,7 @@ from . import stats
 from .checks import CheckResult, run_check
 
 Run = Dict[str, Any]
+ALPHA = 0.05  # false-alarm rate for each regression test
 
 
 def fingerprint(case: Dict[str, Any]) -> str:
@@ -164,9 +165,11 @@ def compare(run: Run, baseline: Run) -> Dict[str, Any]:
     like fixing it. `delta` covers shared cases only, like the McNemar test next to it.
     """
     before = {r["id"]: r["passed"] for r in baseline["results"]}
+    old_results = {r["id"]: r for r in baseline["results"]}
     now = {r["id"] for r in run["results"]}
     prints = {r["id"]: r.get("fingerprint") for r in baseline["results"]}
     regressions, fixes, changed, rejudged, shared, unverified = [], [], [], [], 0, 0
+    beyond_noise = []
     old_judge, new_judge = baseline.get("judge"), run.get("judge")
     judge_known = bool(old_judge and new_judge)
     judge_unverified = False
@@ -186,6 +189,10 @@ def compare(run: Run, baseline: Run) -> Dict[str, Any]:
         shared += 1
         if before[r["id"]] and not r["passed"]:
             regressions.append(r["id"])
+            was = old_results[r["id"]]
+            if stats.fisher_drop(was.get("trial_passes", 1), was.get("trials", 1),
+                                 r["trial_passes"], r["trials"]) < ALPHA:
+                beyond_noise.append(r["id"])
         elif not before[r["id"]] and r["passed"]:
             fixes.append(r["id"])
     p = stats.mcnemar_exact(len(regressions), len(fixes))
@@ -202,6 +209,8 @@ def compare(run: Run, baseline: Run) -> Dict[str, Any]:
         "removed": [i for i in before if i not in now],
         "baseline_trials": baseline.get("trials", 1),
         "regressions": regressions,
+        "beyond_noise": beyond_noise,
+        "excess_p": round(stats.excess_regressions(len(regressions), len(fixes)), 4),
         "fixes": fixes,
         "mcnemar_p": round(p, 4),
         "significant": p < 0.05,
@@ -217,12 +226,17 @@ def gate(
     allow_removed: bool = False,
     allow_changed: bool = False,
     allow_judge_change: bool = False,
+    regression_test: str = "any",
 ) -> Tuple[bool, List[str]]:
     """Return (ship?, reasons it was blocked).
 
     on="point": compare the observed pass rate to the bar.
     on="lower": compare the lower confidence bound, i.e. ship only if we are confident the true
     pass rate clears the bar. Stricter, and needs a suite large enough to support the claim.
+
+    regression_test="any": one case that passed every trial before and fails any now blocks.
+    regression_test="noise": block only when a drop is bigger than trial-to-trial noise, either in
+    one case or across the suite. Critical cases still block on any failure, in both modes.
     """
     reasons = []
     s = run["summary"]
@@ -244,7 +258,18 @@ def gate(
         reasons.append(f"pass rate {s['pass_rate']:.0%} is below the {min_pass:.0%} bar")
     if s["critical_failures"]:
         reasons.append(f"{s['critical_failures']} critical case(s) failing")
-    if diff and diff["regressions"] and not allow_regressions:
+    if diff and regression_test == "noise" and not allow_regressions:
+        if diff["beyond_noise"]:
+            reasons.append(
+                f"{len(diff['beyond_noise'])} regression(s) vs {diff['baseline_label']} beyond noise: "
+                + ", ".join(diff["beyond_noise"])
+            )
+        if diff["excess_p"] < ALPHA:
+            reasons.append(
+                f"more cases got worse than better vs {diff['baseline_label']}: "
+                f"{len(diff['regressions'])} regressed, {len(diff['fixes'])} fixed (p={diff['excess_p']:.3f})"
+            )
+    elif diff and diff["regressions"] and not allow_regressions:
         reasons.append(
             f"{len(diff['regressions'])} regression(s) vs {diff['baseline_label']}: "
             + ", ".join(diff["regressions"])

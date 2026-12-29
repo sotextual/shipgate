@@ -7,6 +7,8 @@ hide a lot of uncertainty. These helpers quantify it:
   unlike the normal approximation).
 - mcnemar_exact: paired significance test for "did version B change outcomes vs version A on the
   same cases?" Only discordant cases carry information.
+- fisher_drop: is one case's drop in trial passes bigger than trial-to-trial noise?
+- excess_regressions: did more cases get worse than got better, beyond chance?
 - cases_needed: how many all-passing cases a suite needs before it can certify a pass-rate bar.
 - cohen_kappa: chance-corrected agreement between an LLM judge and human labels.
 - flake_detection_prob / trials_needed: how likely N trials are to expose an intermittent failure.
@@ -59,6 +61,25 @@ def mcnemar_exact(b: int, c: int) -> float:
     if n == 0:
         return 1.0
     return min(1.0, 2 * _binom_cdf(min(b, c), n))
+
+
+def fisher_drop(old_passes: int, old_n: int, new_passes: int, new_n: int) -> float:
+    """One-sided Fisher exact p-value that a case's true pass rate went down.
+
+    The chance of seeing this few passes in the new trials if both runs had the same pass rate.
+    """
+    if not (0 <= old_passes <= old_n and 0 <= new_passes <= new_n and old_n and new_n):
+        raise ValueError("passes must be in [0, trials], with at least one trial each")
+    passes = old_passes + new_passes
+    ways = sum(math.comb(new_n, k) * math.comb(old_n, passes - k)
+               for k in range(max(0, passes - old_n), new_passes + 1))
+    return ways / math.comb(old_n + new_n, passes)
+
+
+def excess_regressions(regressions: int, fixes: int) -> float:
+    """One-sided McNemar p-value that more cases got worse than got better."""
+    n = regressions + fixes
+    return _binom_cdf(fixes, n) if n else 1.0
 
 
 def cases_needed(target: float, confidence: float = 0.95, limit: int = 100_000) -> int:

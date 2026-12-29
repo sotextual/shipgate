@@ -18,6 +18,7 @@ Shipgate measures all three and turns them into a SHIP / BLOCKED decision with a
 | Too few trials | Every run reports how likely its trial count was to expose an intermittent failure, and how many trials would reach 95%. |
 | Small suite | Wilson score confidence intervals on every pass rate. `--gate-on lower` ships only if the *lower bound* clears the bar. Each report says how many cases the bar would need. |
 | "Is v2 actually better?" | Exact **McNemar test** on paired cases: only the cases that changed outcome count as evidence. |
+| Regressions that are only noise | `--regression-test noise` blocks on a drop only when it is bigger than trial-to-trial variation. |
 | Untrusted judge | `shipgate calibrate` scores the judge against human labels: agreement, **Cohen's κ**, a confusion matrix, and *fail recall* (how many bad replies it catches). |
 | Reading many versions | `shipgate history` shows pass rates with intervals across versions, Holm-adjusted p-values, and every case that has failed. |
 | Cost and reproducibility | A content-addressed response cache, so unchanged runs are free and give identical results. Calls run in parallel with retries and backoff. |
@@ -60,6 +61,12 @@ What the demo shows:
 
 Each run writes `runs/<label>.json` (all results) and `runs/<label>.html`, a one-page report with the verdict, intervals, a short statistical summary, per-category rates, and every failing case with its input, the model's answer and the checks it failed.
 
+## On real agents
+
+[`examples/tau_retail`](examples/tau_retail) uses 1,020 published runs from GPT-4o and Claude 3.5 Sonnet on 85 customer service tasks. Moving from GPT-4o to Claude fixes 18 tasks and breaks 5 (p = 0.011), and is still blocked, because Claude gets all four tries right on only 53% of tasks.
+
+Those runs also showed a problem in Shipgate. When Claude was compared with itself, blocking on any regression stopped all 70 of 70 "releases" in which nothing had changed. `--regression-test noise` stops 9 of 70, and still blocks a real downgrade.
+
 ## Run it against Claude
 
 ```bash
@@ -90,6 +97,10 @@ By default `gemini-flash-latest` answers and `gemini-flash-lite-latest` grades. 
 `(p̂ + z²/2n ± z·√(p̂(1−p̂)/n + z²/4n²)) / (1 + z²/n)`.
 Unlike the normal approximation, it stays inside [0, 1] and behaves well at small *n* and at 0% or 100%. The unit of analysis is the case, not the sample, because samples of the same case are not independent.
 
+**Regressions and noise.** By default, one case that passed every baseline trial and fails any new trial blocks the release. That suits a model that answers the same way each time. For an agent that varies, use `--regression-test noise`. It blocks if a one-sided Fisher exact test on one case's trials gives p < 0.05, or if a one-sided McNemar test says more cases got worse than got better. It needs at least 4 trials per run, and with 4 only a drop from 4 of 4 to 0 of 4 counts for a single case, so smaller drops show up only through the suite-wide test. Critical cases block on any failure in both modes.
+
+**Observed rate or lower bound.** The gate compares the observed pass rate with the bar by default, because the lower bound would block every suite under 22 cases at 85%, even a perfect one. When a run ships without proving the bar, the output says so. Use `--gate-on lower` once the suite is large enough.
+
 **Power.** If all *n* cases pass, the lower bound is *n / (n + z²)*. So certifying a bar *b* needs *n ≥ b·z² / (1 − b)*, which is **22 cases for 85%** and **35 for 90%** at 95% confidence. Reports print this number so an undersized suite can't pass for a rigorous one.
 
 **Flake power.** A failure that happens with probability *f* shows up in *N* independent trials with probability *1 − (1 − f)^N*. Reaching detection probability *d* takes *N ≥ ln(1 − d) / ln(1 − f)*. So 5 trials catch a 1-in-5 failure only 67% of the time, and 95% takes **14 trials**. A flake-free report means less than it looks like, so Shipgate prints this number. Set the rate with `--flake-rate`.
@@ -98,9 +109,9 @@ Unlike the normal approximation, it stays inside [0, 1] and behaves well at smal
 
 **History.** `shipgate history` runs a McNemar test for each pair of consecutive versions. Reading many tests together raises the chance that one looks significant by luck, so the p-values are **Holm-adjusted** across the history. Pass a directory (sorted oldest first) or run files in the order you want. Only runs of the latest run's suite are compared.
 
-**Judge calibration.** κ corrects raw agreement for chance. For a release gate, the most important number is **fail recall**, *TN / (TN + FP)*: the share of human-failed replies the judge also fails. A lenient judge lets bad outputs through without anyone noticing.
+**Judge calibration.** κ corrects raw agreement for chance. For a release gate, the most important number is **fail recall**, *TN / (TN + FP)*: the share of human-failed replies the judge also fails. A lenient judge lets bad outputs through without anyone noticing. A judge needs at least 10 human-failed replies (`--min-bad`) before it can be TRUSTED, and the report prints the interval around fail recall.
 
-**Gate.** BLOCKED if any of these holds: the pass rate (or its lower bound with `--gate-on lower`) is below `--min-pass`; any `critical` case fails; any case that passed in `--baseline` now fails (override with `--allow-regressions`); any case in `--baseline` is missing from this run (override with `--allow-removed`); any case was edited since `--baseline` (override with `--allow-changed`); the judge changed since `--baseline` and the suite has judge-graded cases in common with it (override with `--allow-judge-change`); any model or judge call errored, because the run is then incomplete.
+**Gate.** BLOCKED if any of these holds: the pass rate (or its lower bound with `--gate-on lower`) is below `--min-pass`; any `critical` case fails; any case that passed in `--baseline` now fails (narrow it with `--regression-test noise`, or override with `--allow-regressions`); any case in `--baseline` is missing from this run (override with `--allow-removed`); any case was edited since `--baseline` (override with `--allow-changed`); the judge changed since `--baseline` and the suite has judge-graded cases in common with it (override with `--allow-judge-change`); any model or judge call errored, because the run is then incomplete.
 
 **Exit codes.** 0 means SHIP, 1 means BLOCKED, and 2 means the input was bad, so nothing was decided. CI should treat anything but 0 as "do not ship".
 
@@ -139,7 +150,7 @@ Use rule-based checks wherever possible and the judge only for what rules can't 
 python3 -m unittest discover -s tests -t .
 ```
 
-62 tests, including closed-form checks of the statistics (Wilson bounds, McNemar values, Holm adjustment, the sample-size and trial-count formulas), randomized property tests (the interval contains p̂ and gets wider at higher confidence), cache keying, identical results with 1 vs 16 workers, and fail-closed judge parsing.
+71 tests, including closed-form checks of the statistics (Wilson bounds, McNemar values, Holm adjustment, the sample-size and trial-count formulas), randomized property tests (the interval contains p̂ and gets wider at higher confidence), cache keying, identical results with 1 vs 16 workers, and fail-closed judge parsing.
 
 ## Layout
 
@@ -154,4 +165,5 @@ shipgate/history.py    version-over-version trends with Holm-adjusted p-values
 shipgate/report.py     self-contained HTML report (light/dark)
 shipgate/cli.py        `run`, `validate`, `calibrate` and `history` commands
 examples/support_bot/  suite, two prompt versions, recorded samples, human judge labels
+examples/tau_retail/   real runs from two agents, and a check of the gate's false alarms
 ```

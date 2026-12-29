@@ -1,0 +1,2382 @@
+{
+ "task-30": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-31": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-32": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-33": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-34": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-35": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: AUTH_FIRST"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-36": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-37": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-38": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-39": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-40": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-41": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-42": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-43": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-44": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-45": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-46": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-47": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-48": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-49": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-50": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-51": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-52": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-53": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-54": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-55": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-56": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-57": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-58": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: AUTH_FIRST"
+   }
+  ]
+ },
+ "task-59": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-60": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-61": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-62": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-63": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-64": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-65": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-66": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-67": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-68": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-69": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-70": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-71": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-72": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   }
+  ]
+ },
+ "task-73": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-74": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-75": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-76": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-77": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-78": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-79": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-80": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-81": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-82": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-83": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-84": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-85": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-86": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-87": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-88": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-89": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-90": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-91": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-92": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-93": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-94": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-95": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-96": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-97": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-98": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-99": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-100": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-101": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-102": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   }
+  ]
+ },
+ "task-103": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-104": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-105": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: UNKNOWN_ID, WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: UNKNOWN_ID, WRONG_STATUS"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-106": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-107": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-108": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-109": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-110": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-111": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   }
+  ]
+ },
+ "task-112": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: WRONG_STATUS"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-113": {
+  "samples": [
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: wrong\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ },
+ "task-114": {
+  "samples": [
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   },
+   {
+    "output": "outcome: correct\nrules broken: none"
+   }
+  ]
+ }
+}
