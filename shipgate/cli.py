@@ -13,7 +13,7 @@ from typing import Any, List, NoReturn, Optional
 from . import history, report, stats
 from .calibrate import LabelJudge, calibrate, interpret_kappa
 from .providers import AnthropicProvider, CachedProvider, GeminiProvider, MockProvider
-from .runner import compare, gate, run_suite
+from .runner import ALPHA, compare, gate, run_suite
 from .validate import suite_problems
 
 
@@ -100,6 +100,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     suite = _load_suite(args.suite)
     system_prompt = _read(args.prompt)
     baseline = _load_baseline(args.baseline, suite["name"]) if args.baseline else None
+    if baseline and args.regression_test == "noise":
+        old = baseline.get("trials", 1)
+        # With too few trials even a complete break looks like noise, so the test could never block.
+        if stats.fisher_drop(old, old, 0, args.trials) >= ALPHA:
+            _die(f"--regression-test noise can't detect a broken case with {old} baseline and "
+                 f"{args.trials} new trial(s); use at least 4 of each")
 
     provider: Any
     if args.provider == "mock":
@@ -120,7 +126,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     ship, reasons = gate(run, diff, args.min_pass, args.allow_regressions, on=args.gate_on,
                          allow_removed=args.allow_removed,
                          allow_changed=args.allow_changed,
-                         allow_judge_change=args.allow_judge_change)
+                         allow_judge_change=args.allow_judge_change,
+                         regression_test=args.regression_test)
     run["gate"] = {"ship": ship, "reasons": reasons, "min_pass": args.min_pass,
                    "on": args.gate_on, "cases_needed": power_n,
                    "flake": {"rate": args.flake_rate, "detect_prob": flake_prob,
@@ -150,6 +157,10 @@ def cmd_run(args: argparse.Namespace) -> int:
         print(f"  vs {diff['baseline_label']:<8} {diff['delta'] * 100:+.0f} pts · "
               f"{len(diff['fixes'])} fixed · {len(diff['regressions'])} regressed · "
               f"McNemar p={diff['mcnemar_p']:.3f} ({sig})")
+        within = [c for c in diff["regressions"] if c not in diff["beyond_noise"]]
+        if within and args.trials > 1:
+            print(f"  noise       {len(within)} of {len(diff['regressions'])} regression(s) could be "
+                  "trial-to-trial noise: " + ", ".join(within))
         if diff["changed"]:
             print(f"  note        edited since {diff['baseline_label']}, left out of the comparison: "
                   + ", ".join(diff["changed"]))
@@ -173,6 +184,9 @@ def cmd_run(args: argparse.Namespace) -> int:
               f"failure {flake_prob:.0%} of the time; 95% needs {flake_need} trials")
     if "cache" in run:
         print(f"  cache       {run['cache']['hits']} hits, {run['cache']['misses']} misses")
+    if ship and s["ci"][0] < args.min_pass:
+        print(f"  note        the {conf} lower bound is {s['ci'][0]:.0%}, so this run doesn't prove the "
+              f"{args.min_pass:.0%} bar; --gate-on lower would block it")
     print(f"  verdict     {'SHIP' if ship else 'BLOCKED'}")
     for r in reasons:
         print(f"    - {r}")
@@ -188,12 +202,18 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
           f"· {res['n']} human-labeled replies")
     print(f"  agreement    {res['agreement']:.0%}  95% CI {_fmt_ci(res['agreement_ci'])}")
     print(f"  Cohen's κ    {res['kappa']:.2f} ({interpret_kappa(res['kappa'])})")
-    print(f"  fail recall  {res['fail_recall']:.0%}  (bad replies the judge catches)")
+    bad = res["tn"] + res["fp"]
+    caught = f"{res['fail_recall']:.0%}  95% CI {_fmt_ci(stats.wilson_interval(res['tn'], bad))}" if bad else "unknown"
+    print(f"  fail recall  {caught}  (bad replies the judge catches, of {bad})")
     print(f"  confusion    TP {res['tp']}  TN {res['tn']}  FP {res['fp']} (lenient)  "
           f"FN {res['fn']} (strict)")
     for d in res["disagreements"]:
         print(f"    - {d['id']}: {d['kind']} — {d['judge_reason']}")
-    ok = res["kappa"] >= args.min_kappa and res["fail_recall"] >= args.min_fail_recall
+    enough = bad >= args.min_bad
+    ok = enough and res["kappa"] >= args.min_kappa and res["fail_recall"] >= args.min_fail_recall
+    if not enough:
+        print(f"  labels       {bad} human-failed replies are too few to judge fail recall; "
+              f"label at least {args.min_bad}")
     print(f"  verdict      {'TRUSTED' if ok else 'NOT TRUSTED'} "
           f"(needs κ ≥ {args.min_kappa}, fail recall ≥ {args.min_fail_recall:.0%})\n")
     return 0 if ok else 1
@@ -255,6 +275,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     r.add_argument("--min-pass", type=float, default=0.85, help="minimum pass rate to ship")
     r.add_argument("--gate-on", choices=["point", "lower"], default="point",
                    help="gate on the observed rate or its lower confidence bound")
+    r.add_argument("--regression-test", choices=["any", "noise"], default="any",
+                   help="block on any regression, or only on regressions bigger than trial-to-trial noise")
     r.add_argument("--allow-regressions", action="store_true")
     r.add_argument("--allow-removed", action="store_true",
                    help="allow baseline cases to be missing from the suite")
@@ -280,6 +302,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     c.add_argument("--workers", type=int, default=8)
     c.add_argument("--min-kappa", type=float, default=0.6)
     c.add_argument("--min-fail-recall", type=float, default=0.9)
+    c.add_argument("--min-bad", type=int, default=10,
+                   help="fewest human-failed replies needed before a judge can be trusted")
     c.set_defaults(func=cmd_calibrate)
 
     h = sub.add_parser("history", help="track a suite's results across versions")
