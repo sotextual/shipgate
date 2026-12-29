@@ -66,23 +66,17 @@ th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--lin
 .hand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border-radius:24px;padding:24px}
 .hand .pair{display:flex}.hand .pair svg{width:88px;height:88px;display:block}
 .cmd{display:block;background:var(--panel);border-radius:24px;padding:16px 20px;overflow-x:auto;white-space:pre}
-/* family strip: the footer of every project */
-.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));color:var(--ink);padding-bottom:28px}
-.strip li>*{display:block;text-align:center;text-decoration:none;font-size:14px;padding-bottom:12px;min-height:44px}
-.strip svg{display:block;width:100%;height:96px;margin-bottom:4px}
-.strip [aria-current]{font-weight:600}.strip a:hover{text-decoration:underline}
-.strip .soon{color:var(--soft)}
 .m{stroke:currentColor;stroke-width:4;fill:none;stroke-linejoin:round;stroke-linecap:butt}.m .f{fill:currentColor;stroke:none}.m .g{fill:var(--ground)}.m .on{fill:var(--here)}
 @media(max-width:760px){
  .pad,.head{padding-left:24px;padding-right:24px}h1{font-size:40px}.head{min-height:64px;gap:12px}.head nav{gap:18px}.head nav .x{display:none}
  .stage{height:350px}.pins{columns:1}
  .say{grid-template-columns:minmax(0,1fr);padding-top:28px}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .tr{grid-column:1/-1;grid-row:2}
  .work a{grid-template-columns:56px minmax(0,1fr)}.work svg{width:56px;height:56px;grid-row:1/3}.work .meta{display:none}.work .d{grid-column:2}
- .hand{grid-template-columns:minmax(0,1fr)}.strip svg{height:64px}
+ .hand{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ---- layouts: the header, line, type, colors and footer are shared. What the line does is not. */
+/* ---- layouts: the header, line, type and colors are shared. What the line does is not. */
 .over{position:absolute;inset:0;z-index:1}.set{position:relative;overflow:hidden;isolation:isolate}
 .set>img,.set>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .w{color:#fbfcfd}.d{color:#14264a}
