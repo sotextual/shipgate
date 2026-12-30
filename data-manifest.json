@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source_commit": "022dc294a5ee5c4d0eaafe0914da95cb1739ba7b",
+  "files": [
+    {
+      "path": "examples/tau_retail/suite.json",
+      "format": "json",
+      "role": "85 task release-gate suite",
+      "bytes": 58823,
+      "sha256": "afebe23981d42fffc50f145a910529a77fa236d515442fb6395e815c314fb73d",
+      "record_path": [
+        "cases"
+      ],
+      "records": 85
+    },
+    {
+      "path": "examples/tau_retail/gpt-4o.json",
+      "format": "json",
+      "role": "Recorded baseline replay",
+      "bytes": 24852,
+      "sha256": "519effd262205c90600cfe008ceb7f2af307a26bb2e9efe93b46af5815b8e853",
+      "records": 85
+    },
+    {
+      "path": "examples/tau_retail/claude-3.5-sonnet.json",
+      "format": "json",
+      "role": "Recorded candidate replay",
+      "bytes": 46412,
+      "sha256": "92928ba45cfa3829115402b8df135efbc0356ede397abbbe53a20c125155a302",
+      "records": 85
+    },
+    {
+      "path": "examples/tau_retail/policy.txt",
+      "format": "text",
+      "role": "Policy used by the suite",
+      "bytes": 5718,
+      "sha256": "d539fd2a46a8b8dd2e934ff9ed92f43e9f6b56bc7a718db8d2803ba8ad8f6bf7",
+      "records": null
+    }
+  ]
+}
