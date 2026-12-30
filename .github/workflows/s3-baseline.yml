@@ -1,0 +1,42 @@
+# Runs the demo gate against a baseline kept in S3. Skipped until infra/aws.yml has been deployed
+# and its two outputs are saved as repository variables.
+name: s3-baseline
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write  # lets the job ask GitHub for the token AWS checks
+concurrency: s3-baseline
+jobs:
+  gate:
+    if: vars.AWS_ROLE_ARN != '' && vars.SHIPGATE_BUCKET != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      E: examples/support_bot
+      RUNS: s3://${{ vars.SHIPGATE_BUCKET }}/support_bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ".[aws]"
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      # Both demo prompts are meant to be blocked (exit 1). Anything else is a real failure.
+      - name: Save v1
+        run: |
+          code=0
+          shipgate run $E/suite.json --prompt $E/prompts/v1.txt --mock $E/mock/v1.json \
+            --trials 5 --save-to "$RUNS" || code=$?
+          test "$code" -eq 1
+      - name: Gate v2 against the saved v1
+        run: |
+          code=0
+          shipgate run $E/suite.json --prompt $E/prompts/v2.txt --mock $E/mock/v2.json \
+            --trials 5 --out second --baseline "$RUNS/v1.json" --save-to "$RUNS" || code=$?
+          test "$code" -eq 1
+      - run: shipgate history "$RUNS"

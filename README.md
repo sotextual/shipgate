@@ -25,7 +25,7 @@ Shipgate measures all three and turns them into a SHIP / BLOCKED decision with a
 | Reading many versions | `shipgate history` shows pass rates with intervals across versions, Holm-adjusted p-values, and every case that has failed. |
 | Cost and reproducibility | A content-addressed response cache, so unchanged runs are free and give identical results. Calls run in parallel with retries and backoff. |
 
-The Anthropic SDK is the only dependency, and only live runs need it. The statistics in [`shipgate/stats.py`](shipgate/stats.py) use only the Python standard library and are tested against closed-form results and randomized property checks.
+The core has no dependencies. Live Claude runs need the Anthropic SDK, and `s3://` paths need boto3. The statistics in [`shipgate/stats.py`](shipgate/stats.py) use only the Python standard library and are tested against closed-form results and randomized property checks.
 
 ## Demo (offline, no API key)
 
@@ -93,6 +93,39 @@ shipgate run examples/support_bot/suite.json \
 
 By default `gemini-flash-latest` answers and `gemini-flash-lite-latest` grades. Gemini needs no extra install: it is called through its REST API with the standard library. The judge fails closed: missing or malformed JSON, or a non-boolean `pass` value, counts as a failure.
 
+## Docker
+
+```bash
+docker build -t shipgate .
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" shipgate \
+  run examples/support_bot/suite.json --prompt examples/support_bot/prompts/v1.txt \
+  --mock examples/support_bot/mock/v1.json --trials 5
+```
+
+The image runs as an ordinary user, and `--user` makes the files in `runs/` belong to you. For a live run, add `-e ANTHROPIC_API_KEY`. The exit code passes through, so a CI job can use the container as its gate.
+
+## Keep baselines in Amazon S3
+
+A CI machine is wiped after each job, and the run you wanted to compare against goes with it. `--save-to` uploads each run and its report to a bucket, and `--baseline` and `history` can read them back:
+
+```bash
+pip install ".[aws]"
+shipgate run suite.json --prompt v1.txt --mock v1.json --save-to s3://my-bucket/support_bot
+shipgate run suite.json --prompt v2.txt --mock v2.json --baseline s3://my-bucket/support_bot/v1.json
+shipgate history s3://my-bucket/support_bot
+```
+
+Runs contain your test inputs and the model's answers, so keep the bucket private. Blocked runs are saved too, under their label, so pick the baseline by name. If a baseline can't be read, Shipgate exits 2 and decides nothing. If a run would ship but its upload fails, it also exits 2, because the next release would be compared with an old baseline.
+
+[`infra/aws.yml`](infra/aws.yml) creates a private bucket and a role that only this repository's `main` branch can use. GitHub proves its identity to AWS with a short-lived token, so there is no AWS key to store:
+
+```bash
+aws cloudformation deploy --template-file infra/aws.yml --stack-name shipgate --capabilities CAPABILITY_IAM
+aws cloudformation describe-stacks --stack-name shipgate --query 'Stacks[0].Outputs'
+```
+
+If the account already has GitHub set up as an identity provider, add `--parameter-overrides ExistingGitHubProvider=ARN`. In a fork, also set `RepoSubject`. Then save the two outputs as the repository variables `AWS_ROLE_ARN` and `SHIPGATE_BUCKET`, plus `AWS_REGION` if it isn't `us-east-1`. [`s3-baseline.yml`](.github/workflows/s3-baseline.yml) runs the demo against S3 on each push to `main`, and is skipped until those variables exist.
+
 ## Method
 
 **Case-level strict pass.** With `--trials N`, case *i* passes only if all N samples pass. The reported per-sample rate is separate and is used only for diagnosis. The strict rule matches the real risk: a bot that leaks an SSN on 1 try in 5 is not "80% safe".
@@ -154,7 +187,7 @@ Use rule-based checks wherever possible and the judge only for what rules can't 
 python3 -m unittest discover -s tests -t .
 ```
 
-71 tests, including closed-form checks of the statistics (Wilson bounds, McNemar values, Holm adjustment, the sample-size and trial-count formulas), randomized property tests (the interval contains p̂ and gets wider at higher confidence), cache keying, identical results with 1 vs 16 workers, and fail-closed judge parsing.
+82 tests, including closed-form checks of the statistics (Wilson bounds, McNemar values, Holm adjustment, the sample-size and trial-count formulas), randomized property tests (the interval contains p̂ and gets wider at higher confidence), cache keying, identical results with 1 vs 16 workers, fail-closed judge parsing, and saving and comparing runs in S3 through boto3 against a mock S3. The two mock S3 tests are skipped unless `boto3` and `moto[s3]` are installed.
 
 ## Layout
 
@@ -167,9 +200,12 @@ shipgate/runner.py     parallel trials, summaries, paired comparison, gate
 shipgate/calibrate.py  judge-vs-human agreement
 shipgate/history.py    version-over-version trends with Holm-adjusted p-values
 shipgate/report.py     self-contained HTML report (light/dark)
+shipgate/storage.py    reads and writes runs at s3:// paths
 shipgate/cli.py        `run`, `validate`, `calibrate` and `history` commands
 examples/support_bot/  suite, two prompt versions, recorded samples, human judge labels
 examples/tau_retail/   real runs from two agents, and a check of the gate's false alarms
+Dockerfile             the image, with the Claude and S3 extras installed
+infra/aws.yml          CloudFormation: a private bucket and a role for this repository's CI
 ```
 
 ## Related projects and feedback
