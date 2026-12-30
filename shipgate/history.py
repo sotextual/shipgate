@@ -6,7 +6,7 @@ import json
 import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import stats
+from . import stats, storage
 from .runner import compare
 
 Run = Dict[str, Any]
@@ -18,14 +18,34 @@ def _read(path: str) -> Optional[Run]:
             data = json.load(f)
     except (OSError, ValueError):
         return None
+    return _as_run(data)
+
+
+def _as_run(data: Any) -> Optional[Run]:
     return data if isinstance(data, dict) and "results" in data and "summary" in data else None
 
 
+def _read_s3(url: str) -> Optional[Run]:
+    """Junk JSON is skipped, as on disk, but a failed download raises: a gap must not go unnoticed."""
+    text = storage.read(url)
+    try:
+        return _as_run(json.loads(text))
+    except ValueError:
+        return None
+
+
 def load_runs(paths: Sequence[str]) -> List[Run]:
-    """Load run files. Files keep the order given; a directory is sorted oldest first."""
+    """Load run files. Files keep the order given; a directory or s3:// folder is sorted
+    oldest first."""
     runs: List[Run] = []
     for path in paths:
-        if os.path.isdir(path):
+        if storage.is_s3(path):
+            if path.endswith(".json"):
+                found = [_read_s3(path)]
+            else:
+                found = [_read_s3(url) for url in storage.list_json(path)]
+            runs.extend(sorted((r for r in found if r), key=lambda r: (r["timestamp"], r["label"])))
+        elif os.path.isdir(path):
             found = [r for r in map(_read, glob.glob(os.path.join(path, "*.json"))) if r]
             runs.extend(sorted(found, key=lambda r: (r["timestamp"], r["label"])))
         else:

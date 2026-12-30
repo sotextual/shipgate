@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 live = ["anthropic>=0.100"]
+aws = ["boto3>=1.34"]
 
 [project.scripts]
 shipgate = "shipgate.cli:main"

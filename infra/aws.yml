@@ -1,0 +1,88 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: A private S3 bucket for Shipgate runs, and a role that lets this repository's CI use it without stored keys.
+
+Parameters:
+  RepoSubject:
+    Type: String
+    # Repositories created after July 15, 2026 put the owner's and repository's IDs in the token.
+    # Older ones use repo:OWNER/REPO:ref:refs/heads/main.
+    Default: repo:sotextual@337936867/shipgate@1449828592:ref:refs/heads/main
+    Description: The exact "sub" claim GitHub puts in the CI token. Only this repository and branch can use the role.
+    AllowedPattern: "repo:[^*?]+"
+    ConstraintDescription: must be one exact subject, without wildcards
+  ExistingGitHubProvider:
+    Type: String
+    Default: ""
+    Description: ARN of the account's GitHub OIDC provider if it already has one (an account can hold only one). Leave empty to create it.
+  KeepDays:
+    Type: Number
+    Default: 365
+    MinValue: 1
+    Description: Days to keep a run before S3 deletes it.
+
+Conditions:
+  CreateProvider: !Equals [!Ref ExistingGitHubProvider, ""]
+
+Resources:
+  Runs:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      # Overwriting main.json keeps the baseline it replaced for 30 days.
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-old-runs
+            Status: Enabled
+            ExpirationInDays: !Ref KeepDays
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+
+  GitHub:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  CiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: sts:AssumeRoleWithWebIdentity
+            Principal:
+              Federated: !If [CreateProvider, !Ref GitHub, !Ref ExistingGitHubProvider]
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref RepoSubject
+      Policies:
+        - PolicyName: runs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject]
+                Resource: !Sub "${Runs.Arn}/*"
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt Runs.Arn
+
+Outputs:
+  Bucket:
+    Description: Set this as the repository variable SHIPGATE_BUCKET.
+    Value: !Ref Runs
+  RoleArn:
+    Description: Set this as the repository variable AWS_ROLE_ARN.
+    Value: !GetAtt CiRole.Arn

@@ -10,7 +10,7 @@ import os
 import sys
 from typing import Any, List, NoReturn, Optional
 
-from . import history, report, stats
+from . import history, report, stats, storage
 from .calibrate import LabelJudge, calibrate, interpret_kappa
 from .providers import AnthropicProvider, CachedProvider, GeminiProvider, MockProvider
 from .runner import ALPHA, compare, gate, run_suite
@@ -24,8 +24,12 @@ def _die(message: str) -> NoReturn:
 
 def _read(path: str) -> str:
     try:
+        if storage.is_s3(path):
+            return storage.read(path)
         with open(path, encoding="utf-8") as f:
             return f.read()
+    except storage.StorageError as e:
+        _die(str(e))
     except (OSError, UnicodeDecodeError) as e:
         _die(f"cannot read {path}: {e}")
 
@@ -97,6 +101,11 @@ def cmd_run(args: argparse.Namespace) -> int:
         power_n = stats.cases_needed(args.min_pass, args.confidence) if args.min_pass < 1 else None
     except ValueError as e:
         _die(str(e))
+    if args.save_to:
+        try:
+            storage.split(args.save_to)
+        except storage.StorageError as e:
+            _die(str(e))
     suite = _load_suite(args.suite)
     system_prompt = _read(args.prompt)
     baseline = _load_baseline(args.baseline, suite["name"]) if args.baseline else None
@@ -140,8 +149,9 @@ def cmd_run(args: argparse.Namespace) -> int:
     with open(run_path, "w") as f:
         json.dump(run, f, indent=2)
     html_path = os.path.join(args.out, f"{label}.html")
+    html = report.render(run, diff, ship, reasons)
     with open(html_path, "w") as f:
-        f.write(report.render(run, diff, ship, reasons))
+        f.write(html)
 
     s = run["summary"]
     conf = f"{args.confidence:.0%}"
@@ -190,7 +200,19 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(f"  verdict     {'SHIP' if ship else 'BLOCKED'}")
     for r in reasons:
         print(f"    - {r}")
-    print(f"  results     {run_path}\n  report      {html_path}\n")
+    print(f"  results     {run_path}\n  report      {html_path}")
+    if args.save_to:
+        try:
+            for name, text, kind in ((f"{label}.html", html, "text/html; charset=utf-8"),
+                                     (f"{label}.json", json.dumps(run, indent=2), "application/json")):
+                storage.write(storage.join(args.save_to, name), text, kind)
+        except storage.StorageError as e:
+            # The verdict stands, but a SHIP whose run was lost would leave the next release
+            # comparing itself with an old baseline, so it can't exit 0.
+            print(f"shipgate: {e}", file=sys.stderr)
+            return 2 if ship else 1
+        print(f"  saved to    {storage.join(args.save_to, label + '.json')}")
+    print()
     return 0 if ship else 1
 
 
@@ -224,7 +246,10 @@ def _mark(outcome: Optional[bool]) -> str:
 
 
 def cmd_history(args: argparse.Namespace) -> int:
-    runs = history.load_runs(args.paths)
+    try:
+        runs = history.load_runs(args.paths)
+    except storage.StorageError as e:
+        _die(str(e))
     if not runs:
         print("Couldn't find any Shipgate runs.", file=sys.stderr)
         return 2
@@ -268,7 +293,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     r.add_argument("--model", help="model under test (default depends on --provider)")
     r.add_argument("--judge-model", help="model that grades rubric checks (default depends on --provider)")
     r.add_argument("--label", help="run name (defaults to prompt filename)")
-    r.add_argument("--baseline", help="previous run JSON to diff against")
+    r.add_argument("--baseline", help="previous run JSON to diff against (a file or s3://bucket/key)")
     r.add_argument("--trials", type=int, default=1, help="samples per case; a case passes only if all pass")
     r.add_argument("--workers", type=int, default=8, help="parallel API calls")
     r.add_argument("--confidence", type=float, default=0.95, choices=[0.80, 0.90, 0.95, 0.99])
@@ -289,6 +314,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="intermittent failure rate to report detection power for")
     r.add_argument("--no-cache", action="store_true", help="disable the response cache")
     r.add_argument("--out", default="runs", help="output directory")
+    r.add_argument("--save-to", metavar="S3_URL",
+                   help="also upload the run and its report under this s3://bucket/prefix")
     r.set_defaults(func=cmd_run)
 
     v = sub.add_parser("validate", help="check a suite file for mistakes without running it")
@@ -307,7 +334,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     c.set_defaults(func=cmd_calibrate)
 
     h = sub.add_parser("history", help="track a suite's results across versions")
-    h.add_argument("paths", nargs="+", help="run JSON files in order, or a directory of runs")
+    h.add_argument("paths", nargs="+", help="run JSON files in order, or a directory or s3:// folder of runs")
     h.set_defaults(func=cmd_history)
 
     args = p.parse_args(argv)
