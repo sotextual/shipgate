@@ -1,3 +1,5 @@
+<img src=".github/banner.svg" width="100%" alt="Shipgate. Compares two versions of an AI feature and decides whether the new one can ship.">
+
 # Shipgate
 
 **A statistically honest release gate for LLM features.**
