@@ -2,9 +2,9 @@
 
 # Shipgate
 
-**A statistically honest release gate for LLM features.**
+**A statistically honest Python release gate for LLM evaluation and CI regression testing.**
 
-**[Live demo and reports](https://sotextual.github.io/shipgate/)** · Install: `pip install git+https://github.com/sotextual/shipgate@v0.5.0`
+**[Live demo and reports](https://sotextual.github.io/shipgate/)** · [Offline quick start](#demo-offline-no-api-key) · [Real-agent evaluation](#on-real-agents) · Install: `pip install git+https://github.com/sotextual/shipgate@v0.5.0`
 
 Teams change prompts and models all the time, and they usually decide whether a change is "better" from one run of a few dozen examples. That decision mixes up three different sources of error:
 
@@ -30,7 +30,9 @@ The Anthropic SDK is the only dependency, and only live runs need it. The statis
 ## Demo (offline, no API key)
 
 ```bash
-pip install .
+git clone https://github.com/sotextual/shipgate.git
+cd shipgate
+python -m pip install .
 E=examples/support_bot
 shipgate run $E/suite.json --prompt $E/prompts/v1.txt --mock $E/mock/v1.json --trials 5
 shipgate run $E/suite.json --prompt $E/prompts/v2.txt --mock $E/mock/v2.json --trials 5 --baseline runs/v1.json
@@ -169,3 +171,9 @@ shipgate/cli.py        `run`, `validate`, `calibrate` and `history` commands
 examples/support_bot/  suite, two prompt versions, recorded samples, human judge labels
 examples/tau_retail/   real runs from two agents, and a check of the gate's false alarms
 ```
+
+## Related projects and feedback
+
+[Probe](https://github.com/sotextual/probe) generates chatbot policy regression cases in Shipgate's suite format. [Trace](https://github.com/sotextual/trace) checks ordered agent tool calls, complementing the release gate at a different layer.
+
+If you maintain an LLM application, try the offline demo or a small synthetic suite and share the gate decision you expected versus what happened in [GitHub issues](https://github.com/sotextual/shipgate/issues). Independent reproductions and counterexamples to the statistical assumptions are welcome. Do not share private prompts, credentials or customer data.
