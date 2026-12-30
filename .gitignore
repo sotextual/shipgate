@@ -5,3 +5,12 @@ __pycache__/
 RESUME_BULLETS.md
 *.egg-info/
 build/
+
+# Local build, test, and environment files
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.local
+.DS_Store
