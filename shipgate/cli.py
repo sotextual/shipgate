@@ -101,6 +101,10 @@ def cmd_run(args: argparse.Namespace) -> int:
         power_n = stats.cases_needed(args.min_pass, args.confidence) if args.min_pass < 1 else None
     except ValueError as e:
         _die(str(e))
+    # Empty CI variables must not turn requested comparisons or uploads into no-ops.
+    for option, path in (("--baseline", args.baseline), ("--save-to", args.save_to)):
+        if path is not None and not path.strip():
+            _die(f"{option} requires a non-empty path")
     if args.save_to:
         try:
             storage.split(args.save_to)

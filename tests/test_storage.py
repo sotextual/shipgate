@@ -120,6 +120,13 @@ class FakeClientTest(RoundTrip, unittest.TestCase):
         self.assertEqual((ships[0], blocked[0]), (2, 1))
         self.assertIn("cannot write", ships[2])
 
+    def test_empty_ci_paths_cannot_silently_disable_comparison_or_upload(self):
+        for option in ("--baseline", "--save-to"):
+            with self.subTest(option), tempfile.TemporaryDirectory() as out:
+                code, stdout, err = gate("v2", out, "--min-pass", "0.5", option, "")
+                self.assertEqual((code, stdout, os.listdir(out)), (2, "", []))
+                self.assertIn(option, err)
+
     def test_bad_save_address_stops_before_the_run(self):
         with tempfile.TemporaryDirectory() as out:
             code, stdout, _ = gate("v1", out, "--save-to", "gs://bucket")
