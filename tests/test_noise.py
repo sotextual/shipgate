@@ -83,14 +83,22 @@ class NoiseGate(unittest.TestCase):
 
 
 class EnoughLabels(unittest.TestCase):
-    def calibrate(self, bad):
+    def calibrate(self, bad, *args):
         items = [{"id": str(i), "input": "q", "output": "a", "rubric": "r", "human_pass": i >= bad,
                   "mock_judge": {"pass": i >= bad}} for i in range(bad + 5)]
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "labels.json")
             with open(path, "w") as f:
                 json.dump({"items": items}, f)
-            return cli("calibrate", path)
+            return cli("calibrate", path, *args)
+
+    def test_min_bad_cannot_allow_unknown_fail_recall(self):
+        for minimum in ("0", "-1"):
+            with self.subTest(minimum=minimum):
+                code, text = self.calibrate(0, "--min-bad", minimum)
+                self.assertEqual(code, 2, text)
+                self.assertIn("--min-bad", text)
+        self.assertEqual(self.calibrate(1, "--min-bad", "1")[0], 0)
 
     def test_a_perfect_judge_needs_enough_bad_replies(self):
         self.assertEqual(self.calibrate(10)[0], 0)

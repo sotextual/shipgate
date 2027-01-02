@@ -221,6 +221,8 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_calibrate(args: argparse.Namespace) -> int:
+    if args.min_bad < 1:
+        _die("--min-bad must be at least 1 to measure fail recall")
     items = _load(args.labels)["items"]
     judge: Any = LabelJudge() if args.provider == "mock" else _live(args)
     res = calibrate(items, judge, workers=args.workers)
@@ -334,7 +336,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     c.add_argument("--min-kappa", type=float, default=0.6)
     c.add_argument("--min-fail-recall", type=float, default=0.9)
     c.add_argument("--min-bad", type=int, default=10,
-                   help="fewest human-failed replies needed before a judge can be trusted")
+                   help="fewest human-failed replies needed before a judge can be trusted (minimum 1)")
     c.set_defaults(func=cmd_calibrate)
 
     h = sub.add_parser("history", help="track a suite's results across versions")
